@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="about-section">
+    <div class="about-container">
+
+        <!-- LEFT SIDE TEXT -->
+        <div class="about-text">
+            <h2>Know Who <span>I'M</span></h2>
+
+            <p>
+                Hi everyone! I’m <span class="highlight">Aaina Anand</span> from
+                <span class="highlight">Dehradun, India</span>.
+            </p>
+
+            <p>
+                I’m a passionate <span class="highlight">Web Developer</span> who loves
+                transforming ideas into responsive, scalable, and user-friendly web applications.
+            </p>
+
+            <p>
+                I enjoy working across both frontend and backend, and I’m especially interested in:
+            </p>
+
+            <ul>
+                <li>🌐 Building modern Web Applications</li>
+                <li>⚙️ Flask & Backend Development</li>
+                <li>🚀 Open Source Contributions</li>
+                <li>🎨 Creative work on animations</li>
+            </ul>
+        </div>
+
+        <!-- RIGHT SIDE IMAGE -->
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='web-dev.png') }}" alt="Web Developer">
+        </div>
+
+    </div>
+</section>
+<section class="skills-section">
+    <h2 class="skills-title">
+        Professional <span>Skillset</span>
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">C++</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">TypeScript</div>
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Java</div>
+        <div class="skill-card">Flask</div>
+        <div class="skill-card">Node.js</div>
+        <div class="skill-card">Git</div>
+        <div class="skill-card">Open Source</div>
+        
+
+    </div>
+</section>
+<section class="tools-section">
+
+    <h2 class="section-title">
+        <span class="highlight">Tools</span> I use
+    </h2>
+
+    <div class="tools-container">
+        <div class="tool">firefox</div>
+        <div class="tool">Google Chrome</div>
+        <div class="tool">VS Code</div>
+        <div class="tool">python</div>
+    </div>
+
+    <h2 class="section-title">
+        Days I <span class="highlight">Code</span>
+    </h2>
+
+    <div class="days-bar">
+        <span>Feb</span>
+        <span>Mar</span>
+        <span>Apr</span>
+        <span>May</span>
+        <span>Jun</span>
+        <span>Jul</span>
+        <span>Aug</span>
+        <span>Sep</span>
+        <span>Oct</span>
+        <span>Nov</span>
+        <span>Dec</span>
+        <span>Jan</span>
+    </div>
+
+</section>
+
+{% endblock %}
