@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+      <!-- Font Awesome (for social icons) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+    <!-- Starfield container -->
+    <div class="stars"></div>
+
+     <nav>
+    <!-- LOGO -->
+    <div class="logo">
+        <a href="/">Aaina</a>
+    </div>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/work">Work</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+    <footer>
+    <p>© 2026 Aaina Anand. All Rights Reserved.</p>
+    <p>Follow me: 
+        <a href="#">LinkedIn</a> | 
+        <a href="#">GitHub</a> | 
+        <a href="#">Twitter</a>
+    </p>
+</footer>
+<script>
+    const words = [
+        "Web Developer",
+        "Freelancer",
+        "Open Source Contributor",
+        "Flask Developer"
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const speed = 120;
+    const delay = 1200;
+
+    const typedText = document.getElementById("typed-text");
+
+    function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        if (!isDeleting) {
+            typedText.textContent = currentWord.slice(0, charIndex++);
+            if (charIndex === currentWord.length + 1) {
+                setTimeout(() => isDeleting = true, delay);
+            }
+        } else {
+            typedText.textContent = currentWord.slice(0, charIndex--);
+            if (charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+            }
+        }
+
+        setTimeout(typeEffect, isDeleting ? speed / 2 : speed);
+    }
+
+    document.addEventListener("DOMContentLoaded", typeEffect);
+</script>
+
+</body>
+</html>
